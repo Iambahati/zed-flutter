@@ -1,14 +1,14 @@
-# Flutter — Zed Extension
+# Flutter - Zed Extension
 
 Dart and Flutter language support for the [Zed](https://zed.dev) editor.
 
 ## Features
 
-- **Syntax highlighting** — via tree-sitter-dart grammar
-- **LSP** — Dart Analysis Server (`dart language-server`) for auto-complete, go-to-definition, hover, diagnostics, and code formatting
-- **Bracket matching** — `()`, `[]`, `{}`
-- **Auto-indent** — block-aware indentation
-- **Code outline** — classes, functions, and methods in the breadcrumb bar
+- **Syntax highlighting** - via tree-sitter-dart grammar
+- **LSP** - Dart Analysis Server (`dart language-server`) for auto-complete, go-to-definition, hover, diagnostics, and code formatting
+- **Bracket matching** - `()`, `[]`, `{}`
+- **Auto-indent** - block-aware indentation
+- **Code outline** - classes, functions, and methods in the breadcrumb bar
 
 ## Prerequisites
 
@@ -55,4 +55,4 @@ See [docs/MIGRATION.md](docs/MIGRATION.md) for the VS Code → Zed feature roadm
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).

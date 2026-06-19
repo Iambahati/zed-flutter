@@ -37,23 +37,13 @@
 ; Built-in constants
 ["null" "true" "false"] @constant.builtin
 
-; Types
-(type_identifier) @type
-
 ; Functions and methods
 (function_signature name: (identifier) @function)
-(method_signature name: (identifier) @function.method)
 (constructor_signature name: (identifier) @constructor)
 
-; Function/method calls
-(invocation_expression
-  function: (identifier) @function.call)
-(invocation_expression
-  function: (selector
-    (identifier) @function.method.call))
-
 ; Annotations (@override, @required, @deprecated, etc.)
-(annotation "@" @attribute (identifier) @attribute)
+(annotation name: (identifier) @attribute)
+(annotation name: (scoped_identifier) @attribute)
 
 ; String literals
 (string_literal) @string
