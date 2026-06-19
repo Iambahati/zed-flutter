@@ -1,0 +1,15 @@
+id = "flutter"
+name = "Flutter"
+description = "Dart and Flutter language support for Zed"
+version = "0.1.0"
+schema_version = 1
+authors = ["Iambahati"]
+repository = "https://github.com/Iambahati/zed-flutter"
+
+[grammars.dart]
+repository = "https://github.com/UserNobody14/tree-sitter-dart"
+rev = "a9bdfa3db2fbc9b9f12c93450d04a671f33a5102"
+
+[language_servers.dart-language-server]
+name = "Dart Language Server"
+languages = ["Dart"]
