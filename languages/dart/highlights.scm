@@ -8,17 +8,17 @@
 ] @keyword.repeat
 
 [
-  "return" "yield" "break" "continue"
+  "return" "yield" (break_builtin) "continue"
 ] @keyword.return
 
 [
-  "try" "catch" "finally" "throw" "rethrow" "on"
+  "try" "catch" "finally" "throw" (rethrow_builtin) "on"
 ] @keyword.exception
 
 ; Keywords — declarations
 [
   "class" "abstract" "extends" "implements" "mixin" "with"
-  "enum" "extension"
+  "enum" "extension" "sealed" "base" "interface"
 ] @keyword.type
 
 [
@@ -26,23 +26,30 @@
 ] @keyword.import
 
 [
-  "const" "final" "var" "late" "required"
+  (const_builtin) "final" "var" "late" "required"
   "static" "covariant" "external" "factory"
   "get" "set" "operator"
-  "async" "await" "sync" "new" "this" "super"
+  "async" "await" "sync*" "new" "is" "super"
 ] @keyword
 
-"void" @type.builtin
+; Built-in types and constants
+(void_type) @type.builtin
+(null_literal) @constant.builtin
+(true) @boolean
+(false) @boolean
 
-; Built-in constants
-["null" "true" "false"] @constant.builtin
+; Types
+(type_identifier) @type
+(class_definition name: (identifier) @type)
 
 ; Functions and methods
 (function_signature name: (identifier) @function)
 (constructor_signature name: (identifier) @constructor)
 
 ; Annotations (@override, @required, @deprecated, etc.)
-(annotation name: (identifier) @attribute)
+(annotation
+  "@" @attribute
+  name: (identifier) @attribute)
 (annotation name: (scoped_identifier) @attribute)
 
 ; String literals
@@ -57,19 +64,31 @@
 (comment) @comment
 (documentation_comment) @comment.documentation
 
-; Operators
+; Operators — use same patterns as grammar's own highlights.scm
 [
-  "=>" "??" "?." ".." "?" "!" "~"
-  "==" "!=" "<" ">" "<=" ">="
-  "&&" "||"
-  "+" "-" "*" "/" "%" "~/"
-  "&" "|" "^" "<<" ">>" ">>>"
-  "=" "+=" "-=" "*=" "/=" "~/=" "%=" "??="
-  "..." "...?"
+  "@"
+  "=>"
+  ".."
+  "??"
+  "=="
+  "?"
+  ":"
+  "&&"
+  "%"
+  "<"
+  ">"
+  "="
+  ">="
+  "<="
+  "||"
+  "~/"
+  (increment_operator)
+  (is_operator)
+  (prefix_operator)
+  (equality_operator)
+  (additive_operator)
 ] @operator
 
 ; Punctuation
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket
 ["." "," ";" ":"] @punctuation.delimiter
-
-; TODO Sprint 2: add @variable, @variable.parameter, @constant for const declarations
